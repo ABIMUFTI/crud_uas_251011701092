@@ -7,13 +7,22 @@ use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Route;
 
+// Penyaji gambar dari storage agar tampil di Wasmer tanpa storage:link
+Route::get('/storage/{path}', function ($path) {
+    $fullPath = storage_path('app/public/' . $path);
+    if (!file_exists($fullPath)) {
+        abort(404);
+    }
+    return response()->file($fullPath);
+})->where('path', '.*');
+
 Route::get('/', [KegiatanController::class, 'publicIndex'])->name('home');
 Route::get('/daftar-kegiatan', [KegiatanController::class, 'publicDaftar'])->name('public.daftar');
 Route::get('/profil', [KegiatanController::class, 'publicProfil'])->name('public.profil');
 Route::post('/kirim-pesan', [KegiatanController::class, 'kirimPesan'])->name('public.pesan');
 Route::get('/kegiatan-detail/{id}', [KegiatanController::class, 'show'])->name('public.show');
 
-
+// Route cepat untuk membuat/reset akun admin di Wasmer
 Route::get('/buat-admin', function () {
     User::updateOrCreate(
         ['username' => 'admin'],
