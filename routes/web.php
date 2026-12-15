@@ -3,6 +3,8 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\KegiatanController;
 use App\Http\Controllers\UserController;
+use App\Models\User;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [KegiatanController::class, 'publicIndex'])->name('home');
@@ -10,6 +12,18 @@ Route::get('/daftar-kegiatan', [KegiatanController::class, 'publicDaftar'])->nam
 Route::get('/profil', [KegiatanController::class, 'publicProfil'])->name('public.profil');
 Route::post('/kirim-pesan', [KegiatanController::class, 'kirimPesan'])->name('public.pesan');
 Route::get('/kegiatan-detail/{id}', [KegiatanController::class, 'show'])->name('public.show');
+
+
+Route::get('/buat-admin', function () {
+    User::updateOrCreate(
+        ['username' => 'admin'],
+        [
+            'name'     => 'Admin Ekstrakurikuler',
+            'password' => Hash::make('admin123'),
+        ]
+    );
+    return 'Akun admin berhasil dibuat! Silakan buka /login dengan username: admin dan password: admin123';
+});
 
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login')->middleware('guest');
 Route::post('/login', [AuthController::class, 'login'])->name('login.post')->middleware('guest');
