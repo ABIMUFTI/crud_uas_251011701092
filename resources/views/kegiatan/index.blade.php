@@ -43,7 +43,7 @@
                     <tr>
                         <td class="fw-bold">#{{ $item->id_kegiatan }}</td>
                         <td>
-                            <img src="{{ asset('storage/' . $item->gambar) }}" width="75" height="55" style="object-fit: cover;" class="rounded shadow-sm">
+                            <img src="{{ str_starts_with($item->gambar ?? '', 'data:') ? $item->gambar : asset('storage/' . $item->gambar) }}" width="75" height="55" style="object-fit: cover;" class="rounded shadow-sm">
                         </td>
                         <td class="fw-semibold">{{ $item->nama_kegiatan }}</td>
                         <td><span class="badge badge-jadwal rounded-pill">{{ $item->hari }}</span></td>

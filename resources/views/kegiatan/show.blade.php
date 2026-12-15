@@ -5,7 +5,7 @@
 <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
     <div class="row g-0">
         <div class="col-md-5">
-            <img src="{{ asset('storage/' . $kegiatan->gambar) }}" class="img-fluid h-100 w-100" style="object-fit: cover; min-height: 280px;" alt="{{ $kegiatan->nama_kegiatan }}">
+            <img src="{{ str_starts_with($kegiatan->gambar ?? '', 'data:') ? $kegiatan->gambar : asset('storage/' . $kegiatan->gambar) }}" class="img-fluid h-100 w-100" style="object-fit: cover; min-height: 280px;" alt="{{ $kegiatan->nama_kegiatan }}">
         </div>
         <div class="col-md-7">
             <div class="card-body p-4">

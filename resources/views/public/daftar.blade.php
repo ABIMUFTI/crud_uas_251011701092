@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Daftar Kegiatan - EkskulHub')
+@section('title', 'Daftar Kegiatan - AKTIVA')
 
 @section('content')
 <div class="card-modern p-4 mb-4 shadow-sm">
@@ -21,7 +21,7 @@
     @forelse($kegiatans as $item)
     <div class="col-md-6 col-lg-4 item-ekskul">
         <div class="card-modern h-100 d-flex flex-column shadow-sm">
-            <img src="{{ asset('storage/' . $item->gambar) }}" style="height: 210px; object-fit: cover;" class="w-100" alt="{{ $item->nama_kegiatan }}">
+            <img src="{{ str_starts_with($item->gambar ?? '', 'data:') ? $item->gambar : asset('storage/' . $item->gambar) }}" style="height: 210px; object-fit: cover;" class="w-100" alt="{{ $item->nama_kegiatan }}">
             <div class="p-4 d-flex flex-column flex-grow-1">
                 <div class="mb-2 d-flex flex-wrap gap-1">
                     <span class="badge badge-jadwal rounded-pill px-2 py-1"><i class="bi bi-calendar3 me-1"></i>{{ $item->hari }}</span>

@@ -19,7 +19,7 @@
                     @method('PUT')
                     <div class="mb-3">
                         <label class="form-label fw-semibold">Gambar Saat Ini</label><br>
-                        <img src="{{ asset('storage/' . $kegiatan->gambar) }}" width="160" class="rounded mb-2 shadow-sm">
+                        <img src="{{ str_starts_with($kegiatan->gambar ?? '', 'data:') ? $kegiatan->gambar : asset('storage/' . $kegiatan->gambar) }}" width="160" class="rounded mb-2 shadow-sm">
                         <input type="file" name="gambar" class="form-control" accept="image/*">
                         <small class="text-muted">Kosongkan jika tidak ingin mengganti gambar.</small>
                     </div>

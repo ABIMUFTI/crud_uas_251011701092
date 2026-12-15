@@ -6,7 +6,6 @@ use App\Models\Kegiatan;
 use App\Models\Pesan;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class KegiatanController extends Controller
 {
@@ -67,7 +66,8 @@ class KegiatanController extends Controller
         ]);
 
         if ($request->hasFile('gambar')) {
-            $validated['gambar'] = $request->file('gambar')->store('kegiatan', 'public');
+            $file = $request->file('gambar');
+            $validated['gambar'] = 'data:' . $file->getMimeType() . ';base64,' . base64_encode(file_get_contents($file->getRealPath()));
         }
 
         Kegiatan::create($validated);
@@ -101,10 +101,8 @@ class KegiatanController extends Controller
         ]);
 
         if ($request->hasFile('gambar')) {
-            if ($kegiatan->gambar) {
-                Storage::disk('public')->delete($kegiatan->gambar);
-            }
-            $validated['gambar'] = $request->file('gambar')->store('kegiatan', 'public');
+            $file = $request->file('gambar');
+            $validated['gambar'] = 'data:' . $file->getMimeType() . ';base64,' . base64_encode(file_get_contents($file->getRealPath()));
         }
 
         $kegiatan->update($validated);
@@ -114,12 +112,7 @@ class KegiatanController extends Controller
 
     public function destroy($id)
     {
-        $kegiatan = Kegiatan::findOrFail($id);
-        if ($kegiatan->gambar) {
-            Storage::disk('public')->delete($kegiatan->gambar);
-        }
-        $kegiatan->delete();
-
+        Kegiatan::findOrFail($id)->delete();
         return redirect()->route('kegiatan.index')->with('success', 'Data kegiatan berhasil dihapus.');
     }
 
