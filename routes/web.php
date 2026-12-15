@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\KegiatanController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [KegiatanController::class, 'publicIndex'])->name('home');
@@ -18,4 +19,5 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard/kegiatan/pdf', [KegiatanController::class, 'exportPdf'])->name('kegiatan.pdf');
     Route::delete('/dashboard/pesan/{id}', [KegiatanController::class, 'hapusPesan'])->name('pesan.destroy');
     Route::resource('/dashboard/kegiatan', KegiatanController::class);
+    Route::resource('/dashboard/users', UserController::class)->except(['show']);
 });

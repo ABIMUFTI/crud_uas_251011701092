@@ -36,7 +36,7 @@
                 <li class="mb-2"><i class="bi bi-trophy-fill text-gold me-2"></i><strong>Total Ekskul Aktif:</strong> {{ $totalKegiatan }} Kegiatan</li>
                 <li class="mb-2"><i class="bi bi-clock-fill text-gold me-2"></i><strong>Jam Layanan:</strong> Senin - Sabtu (08:00 - 17:00 WIB)</li>
                 <li class="mb-2"><i class="bi bi-envelope-fill text-gold me-2"></i><strong>Email:</strong> info@aktiva-ekskul.id</li>
-                <li><i class="bi bi-geo-alt-fill text-gold me-2"></i><strong>Lokasi:</strong> Gedung Student Center Lt. 1</li>
+                <li><i class="bi bi-geo-alt-fill text-gold me-2"></i><strong>Lokasi:</strong> Gedung Al- Hikmah L4</li>
             </ul>
             <a href="{{ route('public.daftar') }}" class="btn btn-gold w-100 rounded-pill">
                 Lihat Daftar Kegiatan →
